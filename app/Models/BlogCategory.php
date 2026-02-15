@@ -11,6 +11,8 @@ class BlogCategory extends Model
     /** @use HasFactory<\Database\Factories\BlogCategoryFactory> */
     use HasFactory;
 
+    protected $guarded = ['id', 'created_at', 'updated_at'];
+
     public function blogs() : HasMany
     {
         return $this->hasMany(Blog::class, 'category_id', 'id');

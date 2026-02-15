@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\BlogCategory\UpdateRequest;
 use App\Models\BlogCategory;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class BlogCategoryController extends Controller
 {
@@ -38,9 +41,21 @@ class BlogCategoryController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(UpdateRequest $request)
     {
-        //
+        $data = $request->validated();
+
+        $data['slug'] = $request->slug ? Str::slug($request->slug) : Str::slug($request->name);
+
+        try {
+            BlogCategory::create($data);
+        }
+        catch (\Exception $exception){
+            Log::error("Blog kategorisi oluşturulurken bir hata oluştu: " . $exception->getMessage(), $exception->getTrace());
+            return redirect()->back()->withError("Beklenmeyen bir hata oluştu.");
+        }
+
+        return redirect()->route('admin.blog-categories.index')->withSuccess("Kategori başarıyla oluşturuldu.");
     }
 
     /**
