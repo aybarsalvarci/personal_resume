@@ -69,7 +69,7 @@
 @section('breadcrumb-title', 'Blog Yönetimi')
 @section('breadcrumb-links')
     <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
-    <li class="breadcrumb-item"><a href="{{route('admin.projects.index')}}">Bloglar</a></li>
+    <li class="breadcrumb-item"><a href="{{route('admin.blogs.index')}}">Bloglar</a></li>
     <li class="breadcrumb-item active">Yeni Yazı</li>
 @endsection
 

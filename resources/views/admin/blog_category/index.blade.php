@@ -24,7 +24,7 @@
                         </h3>
 
                         <div class="card-tools d-flex">
-                            <form action="{{ route('admin.project-categories.index') }}" method="GET" class="mr-3">
+                            <form action="{{ route('admin.blog-categories.index') }}" method="GET" class="mr-3">
                                 <div class="input-group input-group-sm" style="width: 250px;">
                                     <input type="text" name="search" class="form-control border-secondary text-white"
                                            placeholder="Kategori adı veya slug ara..."
@@ -39,7 +39,7 @@
                                 </div>
                             </form>
 
-                            <a href="{{ route('admin.project-categories.create') }}"
+                            <a href="{{ route('admin.blog-categories.create') }}"
                                class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm d-flex align-items-center">
                                 <i class="fas fa-plus-circle mr-1"></i> Yeni Kategori Ekle
                             </a>
