@@ -6,7 +6,7 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css">
 
-    <link rel="stylesheet" href="{{asset('front/css/blog-detail.css')}}">
+    <link rel="stylesheet" href="{{asset('front/css/blog-detail.min.css')}}">
 @endpush
 
 @push('og')

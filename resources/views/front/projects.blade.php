@@ -3,7 +3,7 @@
 @section('title', "Portfolio Projeleri")
 
 @push('css')
-    <link rel="stylesheet" href="{{asset('front/css/projects.css')}}">
+    <link rel="stylesheet" href="{{asset('front/css/projects.min.css')}}">
 @endpush
 
 @push('og')
