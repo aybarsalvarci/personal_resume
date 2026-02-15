@@ -3,7 +3,8 @@
 namespace App\Observers;
 
 use App\Models\Project;
-use Illuminate\Support\Facades\Log;
+use App\Services\Helpers;
+use Illuminate\Support\Facades\Storage;
 use Opcodes\LogViewer\Facades\Cache;
 
 class ProjectObserver
@@ -13,7 +14,7 @@ class ProjectObserver
      */
     public function created(Project $project): void
     {
-        Cache::forget('home_blog');
+        Cache::forget('home_projects');
     }
 
     /**
@@ -21,7 +22,7 @@ class ProjectObserver
      */
     public function updated(Project $project): void
     {
-        Cache::forget('home_blog');
+        Cache::forget('home_projects');
     }
 
     /**
@@ -29,7 +30,21 @@ class ProjectObserver
      */
     public function deleted(Project $project): void
     {
-        Cache::forget('home_blog');
+        // delete thumbnail image
+        if(Storage::disk('public')->exists($project->image))
+        {
+            Storage::disk('public')->delete($project->image);
+        }
+
+        // delete content images
+        $images = Helpers::extractImagesFromEditor($project->description);
+        foreach ($images as $image) {
+            if (Storage::disk('public')->exists($image)) {
+                Storage::disk('public')->delete($image);
+            }
+        }
+
+        Cache::forget('home_projects');
     }
 
     /**

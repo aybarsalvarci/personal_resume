@@ -147,17 +147,9 @@ class ProjectController extends Controller
             $project->delete();
 
             // delete content images
-            $images = Helpers::extractImagesFromEditor($project->description);
-            foreach ($images as $image) {
-                if (Storage::disk('public')->exists($image)) {
-                    Storage::disk('public')->delete($image);
-                }
-            }
 
-            // delete thumbnail
-            if (Storage::disk('public')->exists($project->image)) {
-                Storage::disk('public')->delete($project->image);
-            }
+
+
         } catch (\Exception $exception) {
             Log::error($exception->getMessage(), $exception->getTrace());
             return redirect()->back()->with('error', "Bir hata oluştu.");

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ProjectCategoryController;
 use App\Http\Controllers\SiteMapController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BlogController;
@@ -27,6 +28,8 @@ Route::prefix('/admin')->name('admin.')->middleware('auth')->group(function() {
 
     Route::post('/projects/file-upload', [ProjectController::class, 'fileUpload'])->name('projects.file-upload');
     Route::resource('/projects', ProjectController::class)->except('show');
+
+    Route::resource('project-categories', ProjectCategoryController::class)->except('show');
 
     Route::post('/blogs/file-upload', [BlogController::class, 'fileUpload'])->name('blogs.file-upload');
     Route::resource('/blogs', BlogController::class)->except('show');
