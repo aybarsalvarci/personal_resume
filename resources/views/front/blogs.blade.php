@@ -3,7 +3,7 @@
 @section('title', "Teknik Blog | Tüm Yazılar")
 
 @push('css')
-    <link rel="stylesheet" href="{{asset('front/css/blogs.css')}}">
+    <link rel="stylesheet" href="{{asset('front/css/blogs.min.css')}}">
 @endpush
 
 @push('og')
