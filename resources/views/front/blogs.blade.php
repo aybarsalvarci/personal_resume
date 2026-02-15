@@ -18,7 +18,7 @@
 
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="{{ url()->current() }}">
-    <meta property="twitter:title" content="{{config('settings.title')}}">
+    <meta property="twitter:title" content="Teknik Blog">
     <meta property="twitter:description"
           content="{{config('settings.meta_description')}}">
     <meta property="twitter:image" content="{{ asset('front/images/og_blog.webp') }}">
