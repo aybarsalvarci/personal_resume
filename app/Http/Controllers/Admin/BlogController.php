@@ -161,30 +161,8 @@ class BlogController extends Controller
     {
         $blog = Blog::findOrFail($id);
 
-        // delete content images
-        try {
-            $images = Helpers::extractImagesFromEditor($blog->content);
-            foreach ($images as $image) {
-                if (Storage::disk('public')->exists($image)) {
-                    Storage::disk('public')->delete($image);
-                }
-            }
-        } catch (\Exception $exception) {
-            Log::error("Blog içerik görselleri silinemedi: " . $exception->getMessage(), $exception->getTrace());
-            return redirect()->route('admin.blogs.index')->with('error', "İçerikteki görseller silinemedi.");
-        }
-
-        // thumbnail delete
-        try {
 
 
-            if (Storage::disk('public')->exists($blog->image)) {
-                Storage::disk('public')->delete($blog->image);
-            }
-        } catch (\Exception $exception) {
-            Log::error("Blog kapak görseli silinemedi: " . $exception->getMessage(), $exception->getTrace());
-            return redirect()->route('admin.blogs.index')->with('error', "Kapak görseli silinemedi.");
-        }
 
         // delete from db
         try {

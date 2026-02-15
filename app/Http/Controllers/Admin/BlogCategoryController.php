@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\BlogCategory\CreateRequest;
 use App\Http\Requests\BlogCategory\UpdateRequest;
 use App\Models\BlogCategory;
 use Illuminate\Http\Request;
@@ -24,6 +25,7 @@ class BlogCategoryController extends Controller
         }
 
         $categories = $query
+            ->latest()
             ->paginate(10)
             ->withQueryString();
 
@@ -41,7 +43,7 @@ class BlogCategoryController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(UpdateRequest $request)
+    public function store(CreateRequest $request)
     {
         $data = $request->validated();
 
@@ -71,15 +73,30 @@ class BlogCategoryController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $category = BlogCategory::findOrFail($id);
+        return view('admin.blog_category.edit', compact('category'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateRequest $request, string $id)
     {
-        //
+        $category = BlogCategory::findOrFail($id);
+
+        $data = $request->validated();
+
+        $data['slug'] = $request->slug ? Str::slug($request->slug) : Str::slug($request->name);
+
+        try {
+            $category->update($data);
+        }
+        catch (\Exception $exception){
+            Log::error("Blog kategorisi düzenlemedi: " . $exception->getMessage(), $exception->getTrace());
+            return redirect()->back()->with("error", "Beklenmeyen bir hata oluştu.");
+        }
+
+        return redirect()->route('admin.blog-categories.index')->withSuccess("Kategori başarıyla güncellendi.");
     }
 
     /**
@@ -87,6 +104,16 @@ class BlogCategoryController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $category = BlogCategory::findOrFail($id);
+
+        try {
+            $category->delete();
+        }
+        catch (\Exception $exception){
+            Log::error("Blog kategorisi silinemedi:". $exception->getMessage(), $exception->getTrace());
+            return redirect()->back()->withError("Beklenmeyen bir hata oluştu.");
+        }
+
+        return redirect()->back()->withSuccess("Kategori başarıyla silindi.");
     }
 }

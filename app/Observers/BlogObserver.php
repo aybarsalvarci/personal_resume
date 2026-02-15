@@ -3,7 +3,10 @@
 namespace App\Observers;
 
 use App\Models\Blog;
+use App\Services\Helpers;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class BlogObserver
 {
@@ -21,6 +24,25 @@ class BlogObserver
     public function updated(Blog $blog): void
     {
         Cache::forget('home_blogs');
+    }
+
+    /**
+     * Handle the Blog "deleting" event.
+     */
+    public function deleting(Blog $blog): void
+    {
+        // delete content images
+        $images = Helpers::extractImagesFromEditor($blog->content);
+        foreach ($images as $image) {
+            if (Storage::disk('public')->exists($image)) {
+                Storage::disk('public')->delete($image);
+            }
+        }
+
+        // thumbnail delete
+        if (Storage::disk('public')->exists($blog->image)) {
+            Storage::disk('public')->delete($blog->image);
+        }
     }
 
     /**

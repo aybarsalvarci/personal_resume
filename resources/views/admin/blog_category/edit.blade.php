@@ -13,14 +13,14 @@
 @section('breadcrumb-title', 'Kategoriyi Düzenle')
 @section('breadcrumb-links')
     <li class="breadcrumb-item"><a href="{{route('admin.dashboard')}}">Dashboard</a></li>
-    <li class="breadcrumb-item"><a href="{{route('admin.project-categories.index')}}">Kategoriler</a></li>
+    <li class="breadcrumb-item"><a href="{{route('admin.blog-categories.index')}}">Kategoriler</a></li>
     <li class="breadcrumb-item active">Düzenle</li>
 @endsection
 
 @section('content')
     <div class="row">
         <div class="col-lg-8 mx-auto">
-            <form action="{{ route('admin.project-categories.update', $category->id) }}" method="POST">
+            <form action="{{ route('admin.blog-categories.update', $category->id) }}" method="POST">
                 @csrf
                 @method('PUT')
 
@@ -90,7 +90,7 @@
 
                     <div class="card-footer border-0 p-4" style="background-color: #161a25; border-top: 1px solid #2d3244 !important;">
                         <div class="d-flex justify-content-end align-items-center">
-                            <a href="{{ route('admin.project-categories.index') }}" class="btn btn-link text-muted mr-3">Vazgeç</a>
+                            <a href="{{ route('admin.blog-categories.index') }}" class="btn btn-link text-muted mr-3">Vazgeç</a>
                             <button type="submit" class="btn btn-warning px-5 shadow-lg rounded-pill font-weight-bold text-dark">
                                 <i class="fas fa-sync-alt mr-2"></i> Değişiklikleri Kaydet
                             </button>

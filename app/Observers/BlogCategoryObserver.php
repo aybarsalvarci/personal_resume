@@ -2,6 +2,7 @@
 
 namespace App\Observers;
 
+use App\Models\Blog;
 use App\Models\BlogCategory;
 
 class BlogCategoryObserver
@@ -25,9 +26,11 @@ class BlogCategoryObserver
     /**
      * Handle the BlogCategory "deleted" event.
      */
-    public function deleted(BlogCategory $blogCategory): void
+    public function deleting(BlogCategory $blogCategory): void
     {
-        //
+        $blogCategory->blogs()->each(function (Blog $blog) {
+            $blog->delete();
+        });
     }
 
     /**

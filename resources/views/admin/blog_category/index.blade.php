@@ -101,7 +101,7 @@
                                     </td>
                                     <td class="align-middle text-right px-4">
                                         <div class="btn-group shadow-sm" style="border-radius: 8px; overflow: hidden;">
-                                            <a href="{{route('admin.project-categories.edit', $category->id)}}"
+                                            <a href="{{route('admin.blog-categories.edit', $category->id)}}"
                                                class="btn btn-sm btn-dark border-secondary px-3"
                                                style="background-color: #2d3244;" title="Düzenle">
                                                 <i class="fas fa-edit text-warning"></i>
@@ -148,7 +148,7 @@
             $('.delete-btn').click(function () {
                 Swal.fire({
                     title: 'Emin misiniz?',
-                    text: "Kategoriyi silmek istediğinize emin misiniz? Bu kategoriye ait projeler etkilenebilir.",
+                    text: "Kategoriyi silmek istediğinize emin misiniz? Bu kategoriye ait bloglar da etkilenebilir.",
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonText: 'Evet, sil',
@@ -156,7 +156,7 @@
                 }).then((result) => {
                     if (result.isConfirmed) {
                         let id = $(this).data('id');
-                        let url = "{{route('admin.project-categories.destroy', 'id')}}".replace('id', id);
+                        let url = "{{route('admin.blog-categories.destroy', 'id')}}".replace('id', id);
 
                         let form = $(".delete-form");
                         form.attr('action', url);
