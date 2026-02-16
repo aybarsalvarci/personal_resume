@@ -101,7 +101,7 @@
                         {{$homePageSettings->hero_description}}
                     </p>
                     <div class="d-flex gap-3 mt-4 flex-wrap">
-                        <a href="projects.html" class="btn btn-primary btn-lg rounded-pill px-4">
+                        <a href="{{route('projects')}}" class="btn btn-primary btn-lg rounded-pill px-4">
                             <i class="fas fa-folder-open me-2"></i>Projelerimi İncele
                         </a>
                         <a href="#contact" class="btn btn-outline-light btn-lg rounded-pill px-4">
