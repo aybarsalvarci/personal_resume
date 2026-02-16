@@ -27,8 +27,8 @@ class UpdateRequest extends FormRequest
             'category_id' => 'required|exists:blog_categories,id',
             'status' => 'required|string|in:published,draft',
             'isFeatured' => 'required|boolean',
-            'meta_description' => 'nullable|string|max:180',
-            'meta_keywords' => 'nullable|string|max:180',
+            'meta_description' => 'nullable|string|max:255',
+            'meta_keywords' => 'nullable|string|max:255',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
         ];
     }

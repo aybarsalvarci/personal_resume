@@ -17,11 +17,22 @@
             border: 2px solid #3f475e;
         }
 
-        .form-control:focus { background-color: #32374a; color: #fff; border-color: #6366f1; }
+        .form-control:focus {
+            background-color: #32374a;
+            color: #fff;
+            border-color: #6366f1;
+        }
+
         .invalid-feedback-custom {
-            display: flex; align-items: center; color: #ff4d4d; font-size: 0.85rem;
-            margin-top: 8px; padding: 5px 10px; border-radius: 6px;
-            background: rgba(255, 77, 77, 0.1); border-left: 3px solid #ff4d4d;
+            display: flex;
+            align-items: center;
+            color: #ff4d4d;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            background: rgba(255, 77, 77, 0.1);
+            border-left: 3px solid #ff4d4d;
         }
     </style>
 @endpush
@@ -42,8 +53,10 @@
 
                 <div class="row">
                     <div class="col-md-8">
-                        <div class="card shadow-lg" style="background-color: #1a1e2b; border: 1px solid #2d3244; border-radius: 12px;">
-                            <div class="card-header border-0" style="background-color: rgba(255,255,255,0.03); padding: 1.5rem;">
+                        <div class="card shadow-lg"
+                             style="background-color: #1a1e2b; border: 1px solid #2d3244; border-radius: 12px;">
+                            <div class="card-header border-0"
+                                 style="background-color: rgba(255,255,255,0.03); padding: 1.5rem;">
                                 <h3 class="card-title text-white font-weight-bold mb-0">
                                     <i class="fas fa-edit mr-2 text-primary"></i> İçeriği Düzenle
                                 </h3>
@@ -63,38 +76,55 @@
                                 <div class="form-group mb-4">
                                     <label class="text-white-50 small text-uppercase mb-2">Slug (URL)</label>
                                     <div class="input-group">
-                                        <div class="input-group-prepend"><span class="input-group-text">/blog/</span></div>
+                                        <div class="input-group-prepend"><span class="input-group-text">/blog/</span>
+                                        </div>
                                         <input type="text" id="slug" disabled
                                                class="form-control border-secondary text-white"
                                                style="background-color: #2d3244;"
                                                value="{{ old('slug', $blog->slug) }}">
+                                        @error('slug')
+                                        <div class="invalid-feedback-custom">{{ $message }}</div>
+                                        @enderror
                                     </div>
                                 </div>
 
                                 <div class="form-group mb-0">
                                     <label class="text-white-50 small text-uppercase mb-2">Makale İçeriği</label>
                                     <textarea name="content" id="editor">{{ old('content', $blog->content) }}</textarea>
+                                    @error('content')
+                                    <div class="invalid-feedback-custom">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="col-md-4">
-                        <div class="card shadow-lg mb-4" style="background-color: #1a1e2b; border: 1px solid #2d3244; border-radius: 12px;">
+                        <div class="card shadow-lg mb-4"
+                             style="background-color: #1a1e2b; border: 1px solid #2d3244; border-radius: 12px;">
                             <div class="card-body p-4">
                                 <div class="form-group mb-4">
                                     <label class="text-white-50 small text-uppercase mb-2">Yayın Durumu</label>
-                                    <select name="status" class="form-control border-secondary text-white" style="background-color: #2d3244;">
-                                        <option value="published" {{ old('status', $blog->status) == 'published' ? 'selected' : '' }}>Yayında (Public)</option>
-                                        <option value="draft" {{ old('status', $blog->status) == 'draft' ? 'selected' : '' }}>Taslak (Draft)</option>
+                                    <select name="status" class="form-control border-secondary text-white"
+                                            style="background-color: #2d3244;">
+                                        <option
+                                            value="published" {{ old('status', $blog->status) == 'published' ? 'selected' : '' }}>
+                                            Yayında (Public)
+                                        </option>
+                                        <option
+                                            value="draft" {{ old('status', $blog->status) == 'draft' ? 'selected' : '' }}>
+                                            Taslak (Draft)
+                                        </option>
                                     </select>
                                 </div>
 
                                 <div class="form-group mb-4">
                                     <label class="text-white-50 small text-uppercase mb-2">Kategori</label>
-                                    <select name="category_id" class="form-control border-secondary text-white" style="background-color: #2d3244;">
+                                    <select name="category_id" class="form-control border-secondary text-white"
+                                            style="background-color: #2d3244;">
                                         @foreach($categories as $category)
-                                            <option value="{{$category->id}}" {{ old('category_id', $blog->category_id) == $category->id ? 'selected' : '' }}>
+                                            <option
+                                                value="{{$category->id}}" {{ old('category_id', $blog->category_id) == $category->id ? 'selected' : '' }}>
                                                 {{$category->name}}
                                             </option>
                                         @endforeach
@@ -102,21 +132,28 @@
                                 </div>
 
                                 <div class="custom-control custom-switch mb-4">
-                                    <input type="checkbox" name="isFeatured" class="custom-control-input" id="isFeatured" value="1" {{ old('isFeatured', $blog->isFeatured) ? 'checked' : '' }}>
-                                    <label class="custom-control-label text-white" for="isFeatured">Öne Çıkan Yazı</label>
+                                    <input type="checkbox" name="isFeatured" class="custom-control-input"
+                                           id="isFeatured"
+                                           value="1" {{ old('isFeatured', $blog->isFeatured) ? 'checked' : '' }}>
+                                    <label class="custom-control-label text-white" for="isFeatured">Öne Çıkan
+                                        Yazı</label>
                                 </div>
 
-                                <button type="submit" class="btn btn-success btn-block rounded-pill font-weight-bold py-2">
+                                <button type="submit"
+                                        class="btn btn-success btn-block rounded-pill font-weight-bold py-2">
                                     <i class="fas fa-check mr-2"></i> Değişiklikleri Kaydet
                                 </button>
-                                <a href="{{ route('admin.blogs.index') }}" class="btn btn-link btn-block text-muted mt-2 small">Vazgeç</a>
+                                <a href="{{ route('admin.blogs.index') }}"
+                                   class="btn btn-link btn-block text-muted mt-2 small">Vazgeç</a>
                             </div>
                         </div>
 
-                        <div class="card shadow-lg mb-4" style="background-color: #1a1e2b; border: 1px solid #2d3244; border-radius: 12px;">
+                        <div class="card shadow-lg mb-4"
+                             style="background-color: #1a1e2b; border: 1px solid #2d3244; border-radius: 12px;">
                             <div class="card-body p-4">
                                 <label class="text-white-50 small text-uppercase mb-3 d-block">Kapak Görseli</label>
-                                <div class="custom-file-container" style="background-color: #2d3244; border: 2px dashed #3f475e; border-radius: 12px; padding: 20px; text-align: center;">
+                                <div class="custom-file-container"
+                                     style="background-color: #2d3244; border: 2px dashed #3f475e; border-radius: 12px; padding: 20px; text-align: center;">
                                     <input type="file" name="image" id="image-input" class="d-none" accept="image/*">
                                     <label for="image-input" style="cursor: pointer;" class="m-0 d-block">
                                         {{-- Eğer görsel varsa önizlemeyi göster, yoksa placeholder'ı göster --}}
@@ -124,8 +161,10 @@
                                             <i class="fas fa-image fa-2x text-primary mb-2"></i>
                                             <p class="text-white small mb-0">Görseli Değiştir</p>
                                         </div>
-                                        <img id="image-preview" src="{{ $blog->image ? asset(Storage::url($blog->image)) : '#' }}"
-                                             alt="Önizleme" class="img-fluid rounded {{ $blog->image ? '' : 'd-none' }} mx-auto">
+                                        <img id="image-preview"
+                                             src="{{ $blog->image ? asset(Storage::url($blog->image)) : '#' }}"
+                                             alt="Önizleme"
+                                             class="img-fluid rounded {{ $blog->image ? '' : 'd-none' }} mx-auto">
                                     </label>
                                 </div>
                                 @error('image')
@@ -134,18 +173,28 @@
                             </div>
                         </div>
 
-                        <div class="card shadow-lg" style="background-color: #1a1e2b; border: 1px solid #2d3244; border-radius: 12px;">
+                        <div class="card shadow-lg"
+                             style="background-color: #1a1e2b; border: 1px solid #2d3244; border-radius: 12px;">
                             <div class="card-body p-4">
                                 <label class="text-white-50 small text-uppercase mb-3 d-block">SEO Ayarları</label>
                                 <div class="form-group mb-3">
                                     <label class="text-muted small">Meta Açıklama</label>
-                                    <textarea name="meta_description" rows="3" class="form-control border-secondary text-white small"
+                                    <textarea name="meta_description" rows="3"
+                                              class="form-control border-secondary text-white small"
                                               style="background-color: #2d3244;">{{ old('meta_description', $blog->meta_description) }}</textarea>
+                                    @error('meta_description')
+                                    <div class="invalid-feedback-custom">{{ $message }}</div>
+                                    @enderror
                                 </div>
                                 <div class="form-group mb-0">
                                     <label class="text-muted small">Anahtar Kelimeler</label>
-                                    <input type="text" name="meta_keywords" class="form-control border-secondary text-white small"
-                                           style="background-color: #2d3244;" value="{{ old('meta_keywords', $blog->meta_keywords) }}">
+                                    <input type="text" name="meta_keywords"
+                                           class="form-control border-secondary text-white small"
+                                           style="background-color: #2d3244;"
+                                           value="{{ old('meta_keywords', $blog->meta_keywords) }}">
+                                    @error('meta_keywords')
+                                    <div class="invalid-feedback-custom">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
                         </div>
