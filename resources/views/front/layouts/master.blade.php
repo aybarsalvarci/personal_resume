@@ -9,9 +9,6 @@
 <!-- Scroll Progress -->
 <div class="scroll-progress" id="scrollProgress"></div>
 
-<!-- Custom Cursor -->
-<div id="cursor"></div>
-
 <!-- Animated Background -->
 <div class="animated-bg"></div>
 <div class="grid-overlay"></div>

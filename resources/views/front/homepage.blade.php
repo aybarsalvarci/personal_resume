@@ -60,6 +60,30 @@
             border-color: rgba(99, 102, 241, 0.4);
             transform: translateY(-5px);
         }
+
+        /* Aydınlık modda outline butonun görünürlüğünü sağla */
+        body.light-mode .btn-outline-light {
+            color: var(--primary) !important;
+            border-color: var(--primary) !important;
+        }
+
+        /* Üzerine gelindiğinde (hover) butonu doldur */
+        body.light-mode .btn-outline-light:hover {
+            background-color: var(--primary) !important;
+            color: white !important;
+        }
+
+        /* Hero bölümündeki özel buton rengini ayarla (isteğe bağlı, daha belirgin olması için) */
+        body.light-mode .hero-section .btn-outline-light {
+            color: var(--text-primary) !important;
+            border-color: var(--border-hover) !important;
+        }
+
+        body.light-mode .hero-section .btn-outline-light:hover {
+            background: var(--primary) !important;
+            border-color: var(--primary) !important;
+            color: white !important;
+        }
     </style>
 @endpush
 
@@ -427,7 +451,7 @@
                     <div class="col-12" data-aos="fade-up">
                         <div class="bento-card text-center py-5" style="border: 1px dashed rgba(255,255,255,0.1);">
                             <div class="card-icon mx-auto mb-3">
-                                <i class="fas fa-pen-fancy text-primary"></i>
+                                <i class="fas fa-pen-fancy"></i>
                             </div>
                             <h4 class="text-white">Yazılar Çok Yakında</h4>
                             <p class="text-secondary">Deneyimlerimi aktaracağım teknik yazılar hazırlık aşamasında. Takipte kalın!</p>
@@ -533,14 +557,14 @@
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label class="form-label text-secondary fw-semibold">Adınız</label>
-                                    <input type="text" class="form-control" placeholder="John Doe" name="name"
+                                    <input type="text" class="form-control" placeholder="Ad Soyad" name="name"
                                            id="name">
                                     <div class="error-msg text-danger small mt-1" id="error-name"></div>
                                 </div>
 
                                 <div class="col-md-6">
                                     <label class="form-label text-secondary fw-semibold">Email</label>
-                                    <input type="email" class="form-control" placeholder="john@example.com" name="email"
+                                    <input type="email" class="form-control" placeholder="adınız@example.com" name="email"
                                            id="email">
                                     <div class="error-msg text-danger small mt-1" id="error-email"></div>
                                 </div>
