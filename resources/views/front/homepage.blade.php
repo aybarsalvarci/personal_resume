@@ -432,7 +432,7 @@
                                     <h4 class="fw-bold mb-3 text-white">{{$blog->title}}</h4>
 
                                     <p class="text-secondary mb-4">
-                                        {{str(strip_tags($blog->content))->limit(100, '...')}}
+                                        {!!str(strip_tags($blog->content))->limit(100, '...') !!}
                                     </p>
 
                                     <div class="d-flex justify-content-between align-items-center">
